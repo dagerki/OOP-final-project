@@ -1,0 +1,19 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="RJ4o90eXo_altRYBPbS_">
+    <mxGraphModel dx="985" dy="535" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="_0ZrkQmZZ0ENQPHm9vYc-7" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="BaseEstimator (Abstract)" vertex="1">
+          <mxGeometry height="90" width="290" x="269" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="_0ZrkQmZZ0ENQPHm9vYc-9" parent="_0ZrkQmZZ0ENQPHm9vYc-7" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="_0ZrkQmZZ0ENQPHm9vYc-10" parent="_0ZrkQmZZ0ENQPHm9vYc-7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ fit(X: ndarray, y: ndarrray = None): &lt;span style=&quot;background-color: transparent;&quot;&gt;Self {abstract}&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ get_params(deep: bool = True): dict[str, object]&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ set_params(**params: Object): self&lt;/p&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="290" y="34" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
