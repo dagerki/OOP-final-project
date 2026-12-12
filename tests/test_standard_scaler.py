@@ -15,3 +15,45 @@ def test_transform_before_fit() -> None:
     with pytest.raises(ValueError):
         scaler.transform(test_array)
 
+def test_transform_different_features() -> None:
+    test_array_1 = np.array([[1.0, 10.0], [3.0, 10.0]])
+    test_array_2 = np.array([[1.0], [3.0]])
+    scaler = StandardScaler()
+    scaler.fit(test_array_1)
+    with pytest.raises(ValueError):
+        scaler.transform(test_array_2)
+
+def test_transform_new_data() -> None:
+    X_train = np.array([[2.0, 4.0], [6.0, 8.0]])
+    X_test = np.array([[8.0, 10.0]])
+    scaler = StandardScaler()
+    scaler.fit(X_train)
+    actual = scaler.transform(X_test)
+    expected = [[2.0, 2.0]]
+    np.testing.assert_allclose(actual, expected)
+
+def test_refit() -> None:
+    fit_1 = np.array([[1.0], [3.0]])
+    fit_2 = np.array([[10.0], [20.0]])
+    test = np.array([[25.0]])
+    scaler = StandardScaler()
+    scaler.fit(fit_1)
+    scaler.fit(fit_2)
+    actual = scaler.transform(test)
+    expected = [[2.0]]
+    np.testing.assert_allclose(actual, expected)
+    
+def test_input_not_modified() -> None:
+    test_array = np.array([[1.0, 10.0], [3.0, 10.0]])
+    original = test_array.copy()
+    scaler = StandardScaler()
+    scaler.fit_transform(test_array)
+    np.testing.assert_array_equal(test_array, original)
+    
+def test_fit_returns_self() -> None:
+    test_array = np.array([[1.0, 10.0], [3.0, 10.0]])
+    scaler = StandardScaler()
+    result = scaler.fit(test_array)
+    assert result is scaler
+
+
