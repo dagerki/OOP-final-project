@@ -1,13 +1,16 @@
 import numpy as np
 from numpy.typing import NDArray
+from typing import Self
+from mini_ml.base import BaseTransformer
 
-class StandardScaler:
+
+class StandardScaler(BaseTransformer):
     def __init__(self) -> None:
         self._mean: NDArray[np.float64] | None = None
         self._scale: NDArray[np.float64] | None = None
         self._n_features: int | None = None 
 
-    def fit(self, X: NDArray[np.float64], y:object = None) -> 'StandardScaler':
+    def fit(self, X: NDArray[np.float64],  y: NDArray[np.float64] | None = None) -> Self:
         self._mean = np.mean(X, axis = 0)
         scale = np.std(X, ddof = 0, axis = 0)
         scale[scale == 0] = 1
@@ -23,6 +26,3 @@ class StandardScaler:
         X_scale = (X - self._mean) / self._scale
         return X_scale
 
-    def fit_transform(self, X: NDArray[np.float64], y:object = None) -> NDArray[np.float64]:
-        self.fit(X, y)
-        return self.transform(X)
