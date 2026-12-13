@@ -68,3 +68,16 @@ ngoài `[0, 1]`; không cắt các giá trị này.
 
 Chỉ `fit` trên tập train. Dùng cùng đối tượng để `transform` tập train và
 tập test, nhằm tránh dùng thông tin của tập test khi học thống kê.
+
+## 6. Dataset
+ - `weatherHistory.csv`: Bộ dữ liệu mô tả thông tin khí hậu của thành phố Szeged, Hungary từ năm 2006 - 2016. Các cột chứa các thông tin: 
+  + `Formatted Date` chứa thông tin của ngày, giờ được đo thời tiết theo định dạng `yyy-mm-dd hh:mm:ss.000 +0200`
+  + `Summary` chứa thông tin tổng quan thời tiết, gồm `Partly Cloudy`, `Mostly Cloudy` hoặc `Other`
+  + `Precip Type` chứa thông tin dạng nước rơi xuống mặt đất, gồm `rain`, `snow`, `other`
+  + `Temperature` chứa thông tin nhiệt độ trung bình (độ C) mà máy đo đạc được, định dạng là một số thực (float)
+  + `Apparent Temperature` chứa thông tin nhiệt độ trung bình (độ C) mà người cảm nhận được (cộng thêm các yếu tố như tốc độ gió, độ ẩm ...), định dạng là một số thực (float)
+  + `Humidity` chứa thông tin độ ẩm, định dạng là một số thực có hai chữ số thập phân
+  + `Wind Speed` chứa thông tin tốc độ gió trung bình (km/h), định dạng là một số thực 
+  + `Wind Bearing` chứa thông tin hướng gió (degree)
+  + `Visibility` chứa thông tin tầm nhìn tối đa của người trong điều kiện thời tiết hiện tại (km), định dạng là một số thực
+  + `Loud Cover` bằng 0 ở mọi thời điểm. 
