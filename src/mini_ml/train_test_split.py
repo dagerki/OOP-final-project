@@ -1,9 +1,21 @@
 import numpy as np
-def train_test_split(X, y, test_size = 0.25, random_state = None, shuffle = True) -> tuple:
+from numpy.typing import NDArray
+
+def train_test_split(
+        X: NDArray[np.float64],
+        y: NDArray[np.float64],
+        test_size: float = 0.25,
+        random_state: int | None = None,
+        shuffle: bool = True) -> tuple[
+        NDArray[np.float64],
+        NDArray[np.float64],
+        NDArray[np.float64],
+        NDArray[np.float64]
+        ]:
     """
     Args:
-        X (list): an array of shape (n_samples, n_features). input feature data
-        y (list): an array of shape (n_samples,) or (n_samples, n_outputs). target value corresponding to input 
+        X (NDArray[np.float64]): an array of shape (n_samples, n_features). input feature data
+        y (NDArray[np.float64]): an array of shape (n_samples,) or (n_samples, n_outputs). target value corresponding to input 
         test_size (float, optional): the ratio of test subset to the dataset. Defaults to 0.25.
         random_state (int, optional):Controls the randomness of the data shuffling. Defaults to None.
         shuffle (bool, optional): Whether to shuffle data before split. Defaults to True.
@@ -40,7 +52,7 @@ def train_test_split(X, y, test_size = 0.25, random_state = None, shuffle = True
     
     return X_train, X_test, y_train, y_test
 
-def main():
+def main() -> None:
     import csv
 
     features = ["Humidity", "Wind Speed (km/h)", "Pressure (millibars)"]
@@ -50,8 +62,11 @@ def main():
             X.append([float(row[column]) for column in features])
             y.append(float(row["Temperature (C)"]))
 
+    X_array = np.asarray(X, dtype=np.float64)
+    y_array = np.asarray(y, dtype=np.float64)
+
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.25, random_state=42
+        X_array, y_array, test_size=0.25, random_state=42
     )
     print(f"Tong so mau: {len(X)}")
     print(f"Train: X={X_train.shape}, y={y_train.shape}")
@@ -59,4 +74,4 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

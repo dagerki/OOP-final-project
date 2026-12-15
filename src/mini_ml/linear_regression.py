@@ -4,7 +4,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 class LinearRegression(BasePredictor):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self._coef: NDArray[np.float64] | None = None
         self._intercept: float | None = None

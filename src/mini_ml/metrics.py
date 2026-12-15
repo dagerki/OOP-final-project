@@ -1,6 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 
-def MSE(y_pred: list, y_true: list) -> float:
-    y_pred = np.asarray(y_pred)
-    y_true = np.asarray(y_true)
+def MSE(y_pred:  NDArray[np.float64], y_true:  NDArray[np.float64]) -> float:
     return float(np.mean((y_pred - y_true) ** 2))
