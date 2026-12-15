@@ -1,6 +1,7 @@
 import numpy as np
 from mini_ml.preprocessing.standard_scaler import StandardScaler
 import pytest
+from numpy.typing import ArrayLike
 
 def test_standard_scaler_constant_column() -> None:
     test_array = np.array([[1.0, 10.0], [3.0, 10.0]])
@@ -56,4 +57,31 @@ def test_fit_returns_self() -> None:
     result = scaler.fit(test_array)
     assert result is scaler
 
+@pytest.mark.parametrize(
+    "X",
+    [
+        np.array([1., 2.]),
+        np.empty((0, 2)),
+        np.array([[1., np.nan]]),
+        np.array([[1., np.inf]]),
+    ],
+)
+def test_fit_invalid_data(X: ArrayLike) -> None:
+    scaler = StandardScaler()
+    with pytest.raises(ValueError):
+        scaler.fit(X)
 
+@pytest.mark.parametrize(
+    "X",
+    [
+        np.array([1., 2.]),
+        np.empty((0, 2)),
+        np.array([[1., np.nan]]),
+        np.array([[1., np.inf]]),
+    ],
+)
+def test_transform_invalid_data(X: ArrayLike) -> None:
+    scaler = StandardScaler()
+    scaler.fit(np.array([[1., 2.], [3., 4.]]))
+    with pytest.raises(ValueError):
+        scaler.transform(X)
