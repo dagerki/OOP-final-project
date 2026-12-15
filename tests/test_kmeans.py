@@ -1,6 +1,6 @@
 import numpy as np
 
-from mini_ml.kmeans import _assign_labels, _squared_distances
+from mini_ml.models.kmeans import _assign_labels, _squared_distances
 
 
 def test_squared_distances() -> None:

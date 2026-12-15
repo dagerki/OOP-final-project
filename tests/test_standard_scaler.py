@@ -1,5 +1,5 @@
 import numpy as np
-from mini_ml.standard_scaler import StandardScaler
+from mini_ml.preprocessing.standard_scaler import StandardScaler
 import pytest
 
 def test_standard_scaler_constant_column() -> None:
