@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
-from utils.data_validation import DataValidator
+from mini_ml.utils.data_validation import DataValidator
 
 def MSE(y_pred:  NDArray[np.float64], y_true:  NDArray[np.float64]) -> float:
     validator = DataValidator()

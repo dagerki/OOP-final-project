@@ -123,11 +123,15 @@ class DataValidator:
         allow_nan: bool = False,
         y_numeric: bool = False,
         multi_output: bool = False,
+        allow_none_y: bool = False
     ) -> FloatArray | tuple[FloatArray, LabelArray]:
         X_checked = self.check_array(X, ensure_2d=ensure_2d, allow_nan=allow_nan)
-
-        if y is None:
-            return X_checked
+        
+        if allow_none_y:
+            if y is None:
+                return X_checked
+        else:
+            raise ValueError("y can not be None in this sample")
 
         y_checked = self.check_y(y, y_numeric=y_numeric, multi_output=multi_output)
 
