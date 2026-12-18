@@ -9,6 +9,8 @@ LabelArray: TypeAlias = NDArray[Any]
 
 class DataValidator:
     def check_array(self, X: ArrayLike, *, ensure_2d: bool = True, allow_nan: bool = False) -> FloatArray:
+        if X is None:
+            raise ValueError("X must not be None")
         X_array = np.asarray(X)
 
         # Kiểm tra số phức
@@ -47,7 +49,10 @@ class DataValidator:
 
         return X_numeric
 
-    def check_y(self, y: ArrayLike, *, y_numeric: bool =False, multi_output: bool =False) -> LabelArray:
+    def check_y(self, y: ArrayLike, *, y_numeric: bool = False, multi_output: bool = False) -> LabelArray:
+        if y is None:
+            raise ValueError("y must not be None.")
+        
         y_original = np.asarray(y, dtype=object)
         y_array: LabelArray = np.asarray(y)
 
@@ -70,7 +75,7 @@ class DataValidator:
                     warnings.warn(
                         "A column-vector y was passed "
                         "when a 1D array was expected.",
-                        stacklevel=2
+                        stacklevel=2,
                     )
 
                     y_array = y_array.ravel()
@@ -123,14 +128,13 @@ class DataValidator:
         allow_nan: bool = False,
         y_numeric: bool = False,
         multi_output: bool = False,
-        allow_none_y: bool = False
+        allow_none_y: bool = False,
     ) -> FloatArray | tuple[FloatArray, LabelArray]:
         X_checked = self.check_array(X, ensure_2d=ensure_2d, allow_nan=allow_nan)
         
-        if allow_none_y:
-            if y is None:
+        if y is None:
+            if allow_none_y:
                 return X_checked
-        else:
             raise ValueError("y can not be None in this sample")
 
         y_checked = self.check_y(y, y_numeric=y_numeric, multi_output=multi_output)

@@ -3,7 +3,7 @@ from typing import Self
 import numpy as np
 from numpy.typing import NDArray
 
-from mini_ml.base import BaseEstimator, BasePredictor, BaseTransformer
+from mini_ml.base import BaseEstimator, BasePredictor
 
 
 class Pipeline(BasePredictor):
@@ -17,7 +17,7 @@ class Pipeline(BasePredictor):
         self._validate_steps()
 
     def _validate_steps(self) -> None:
-        raise NotImplemented
+        raise NotImplementedError
 
     def fit(
         self,

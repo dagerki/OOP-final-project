@@ -11,9 +11,13 @@ class LinearRegression(BasePredictor):
         self._intercept: float | None = None
         self._validator = DataValidator()
 
-    def fit(self, X: NDArray[np.float64], y: NDArray[np.float64]) -> Self:
-        X_checked = self._validator.check_array(X)
-        y_checked = self._validator.check_y(y, y_numeric=True)
+    def fit(self, X: NDArray[np.float64], y: NDArray[np.float64] | None = None) -> Self:
+        result = self._validator.validate_data(X, y, y_numeric=True, allow_none_y=False)
+
+        if not isinstance(result, tuple):
+            raise TypeError("Expected validated X and y.")
+
+        X_checked, y_checked = result
         
         m, n = X_checked.shape
 
