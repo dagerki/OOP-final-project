@@ -134,13 +134,14 @@ class DataValidator:
     ) -> FloatArray | tuple[FloatArray, LabelArray]:
         X_checked = self.check_array(X, ensure_2d=ensure_2d, allow_nan=allow_nan)
         
-        if allow_none_y:
-            if y is None:
-                return X_checked
-        else:
-            raise ValueError("y can not be None in this sample")
+        if y is None:
+            if allow_none_y:
+                if y is None:
+                    return X_checked
+            else:
+                raise ValueError("y can not be None in this sample")
 
-        y_checked = self.check_array(y, y_numeric=y_numeric, multi_output=multi_output)
+            y_checked = self.check_array(y, y_numeric=y_numeric, multi_output=multi_output)
 
         # Kiểm tra số lượng samples
         if X_checked.shape[0] != y_checked.shape[0]:
