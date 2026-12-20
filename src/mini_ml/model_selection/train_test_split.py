@@ -68,7 +68,7 @@ def main() -> None:
     X_train, X_test, y_train, y_test = train_test_split(
         X_array, y_array, test_size=0.25, random_state=42
     )
-    print(f"Tong so mau: {len(X)}")
+    print(f"Total: {len(X)}")
     print(f"Train: X={X_train.shape}, y={y_train.shape}")
     print(f"Test:  X={X_test.shape}, y={y_test.shape}")
 
