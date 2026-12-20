@@ -85,3 +85,22 @@ def test_transform_invalid_data(X: ArrayLike) -> None:
     scaler.fit(np.array([[1., 2.], [3., 4.]]))
     with pytest.raises(ValueError):
         scaler.transform(X)
+
+def test_standard_scaler_accepts_list() -> None:
+    X_train = [[1, 10], [3, 10]]
+    X_test = [[5, 10]]
+    scaler = StandardScaler()
+    scaler.fit(X_train)
+    actual = scaler.transform(X_test)
+    expected = [[3.0, 0.0]]
+    np.testing.assert_allclose(actual, expected)
+    assert actual.dtype == np.float64
+
+def test_failed_refit_preserves_state() -> None:
+    scaler = StandardScaler()
+    scaler.fit(np.array([[1.0], [5.0]]))
+    with pytest.raises(ValueError):
+        scaler.fit(np.array([[np.nan], [9.0]]))
+    actual = scaler.transform(np.array([[3.0], [7.0]]))
+    expected = [[0.0], [2.0]]
+    np.testing.assert_allclose(actual, expected)
