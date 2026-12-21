@@ -21,12 +21,12 @@ class BaseEstimator(ABC):
             if name == "self":
                 continue
 
-        value = getattr(self, name)
-        params[name] = value
+            value = getattr(self, name)
+            params[name] = value
 
-        if deep and isinstance(value, BaseEstimator):
-            for sub_name, sub_value in value.get_params().items():
-                params[f"{name}__{sub_name}"] = sub_value
+            if deep and isinstance(value, BaseEstimator):
+                for sub_name, sub_value in value.get_params().items():
+                    params[f"{name}__{sub_name}"] = sub_value
 
         return params
 
