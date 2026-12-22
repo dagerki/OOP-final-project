@@ -1,5 +1,4 @@
 from mini_ml.metrics import accuracy_score
-import pytest
 import numpy as np
 
 

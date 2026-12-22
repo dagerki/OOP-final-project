@@ -143,7 +143,7 @@ class DataValidator:
             else:
                 raise ValueError("y can not be None in this sample")
 
-        y_checked = self.check_array(y, y_numeric=y_numeric, multi_output=multi_output)
+        y_checked = self.check_y(y, y_numeric=y_numeric, multi_output=multi_output)
 
         # Kiểm tra số lượng samples
         if X_checked.shape[0] != y_checked.shape[0]:
