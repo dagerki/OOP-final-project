@@ -2,7 +2,7 @@ from mini_ml.metrics import MSE
 import pytest 
 import numpy as np
 
-def main() -> None:
+def test_1D_array() -> None:
     #Test with 1D array
     y_true_1D = [1,2,3,4]
     y_pred_1D = [5,6,7,8]
@@ -10,6 +10,7 @@ def main() -> None:
     expected_1D = 16
     np.testing.assert_allclose(actual_1D, expected_1D)
 
+def test_2D_array() -> None:
     #Test with 2D array 
     y_true_2D = [[1,2],[3,4]]
     y_pred_2D = [[5,6],[7,8]]
@@ -17,7 +18,7 @@ def main() -> None:
     expected_2D = 16
     np.testing.assert_allclose(actual_2D, expected_2D)
 
-    #Test with 10D array
+def test_edge_cases() -> None:
     y_true_10D = np.full((2,) * 10, 1.0)
     y_pred_10D = np.full((2,) * 10, 5.0)
 
@@ -31,9 +32,6 @@ def main() -> None:
         MSE([1, np.nan], [1, 2])
 
 
-def test_mse() -> None:
-    main()
 
 
-if __name__ == "__main__":
-    main()
+
