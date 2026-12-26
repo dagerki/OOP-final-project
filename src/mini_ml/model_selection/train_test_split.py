@@ -12,7 +12,8 @@ def train_test_split(
         NDArray[np.float64],
         NDArray[np.float64]
         ]:
-    """
+    """"Split feature and target arrays into random train and test subsets.
+    
     Args:
         X (NDArray[np.float64]): an array of shape (n_samples, n_features). input feature data
         y (NDArray[np.float64]): an array of shape (n_samples,) or (n_samples, n_outputs). target value corresponding to input 
@@ -53,6 +54,7 @@ def train_test_split(
     return X_train, X_test, y_train, y_test
 
 def main() -> None:
+    """Run a train/test split demonstration on the weather dataset."""
     import csv
 
     features = ["Humidity", "Wind Speed (km/h)", "Pressure (millibars)"]

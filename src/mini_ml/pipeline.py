@@ -8,29 +8,51 @@ from mini_ml.base import BasePredictor
 
 @runtime_checkable
 class EstimatorStep(Protocol):
+    """Giao thức quy định giao diện chung cho các bước trong Pipeline."""
+
     def fit(self, X: NDArray[np.float64], y: NDArray[np.float64] | None = None) -> Self:
+        """Học các tham số từ dữ liệu huấn luyện."""
         pass
 
     def get_params(self, deep: bool = True) -> dict[str, object]:
+        """Lấy từ điển chứa các siêu tham số hiện tại của bước."""
         pass
 
     def set_params(self, **params: object) -> Self:
+        """Cập nhật giá trị các siêu tham số cho bước."""
         pass
 
 @runtime_checkable
 class TransformerStep(EstimatorStep, Protocol):
+    """Giao thức quy định cho các bước tiền xử lý và biến đổi dữ liệu trung gian."""
+    
     def transform(self, X: NDArray[np.float64]) -> NDArray[np.float64]:
+        """Biến đổi dữ liệu đầu vào dựa trên thông số đã học."""
         pass
 
 @runtime_checkable
 class PredictorStep(EstimatorStep, Protocol):
+    """Giao thức quy định cho các mô hình thực hiện dự đoán hoặc phân cụm cuôi PipeLine."""
+
     def predict(self, X: NDArray[np.float64]) -> NDArray[np.float64]:
+        """Dự đoán đầu ra cho dữ liệu mới dựa trên mô hình đã học."""
         pass
 
 PipelineStep: TypeAlias = TransformerStep | PredictorStep
 
 
 class Pipeline(BasePredictor):
+    """Quy trình ghép nối tuần tự các bước biến đổi dữ liệu với một mô hình dự đoán.
+
+    Các bước đứng trước thực hiện học và biến đổi dữ liệu lần lượt, bước cuối cùng
+    nhận dữ liệu đã biến đổi để huấn luyện và đưa ra dự đoán.
+
+    Args:
+        steps: Danh sách các cặp (tên_bước, đối_tượng) thực hiện theo thứ tự.
+            Các bước trung gian phải thỏa TransformerStep và bước cuối phải thỏa
+            PredictorStep.
+    """
+
     def __init__(
         self,
         steps: Sequence[tuple[str, PipelineStep]],
@@ -74,6 +96,15 @@ class Pipeline(BasePredictor):
         X: NDArray[np.float64],
         y: NDArray[np.float64] | None = None,
     ) -> Self:
+        """Huấn luyện tuần tự các bước biến đổi trung gian và mô hình cuối cùng.
+
+        Args:
+            X: Mảng dữ liệu đặc trưng huấn luyện, kích thước (n_samples, n_features).
+            y: Mảng nhãn hoặc giá trị mục tiêu tương ứng, mặc định là None.
+
+        Returns:
+            Chính đối tượng Pipeline sau khi đã huấn luyện toàn bộ các bước.
+        """
         X_cur = X
         for _, transformer in self._transformers:
             transformer.fit(X_cur, y)
@@ -86,6 +117,17 @@ class Pipeline(BasePredictor):
         self,
         X: NDArray[np.float64],
     ) -> NDArray[np.float64]:
+        """Áp dụng các phép biến đổi đã học và dự đoán kết quả bằng mô hình cuối.
+
+        Args:
+            X: Mảng dữ liệu đặc trưng cần dự đoán, kích thước (n_samples, n_features).
+
+        Returns:
+            Mảng kết quả dự đoán trả về từ bước mô hình cuối cùng.
+
+        Raises:
+            ValueError: Nếu Pipeline chưa được huấn luyện bằng fit trước khi gọi.
+        """
         if not self._is_fitted:
             raise ValueError("Cần gọi fit() trước khi gọi predict().")
         X_cur = X
@@ -94,6 +136,15 @@ class Pipeline(BasePredictor):
         return self._final_estimator.predict(X_cur)
 
     def get_params(self, deep: bool = True) -> dict[str, object]:
+        """Truy xuất cấu hình các bước và siêu tham số trong Pipeline.
+
+        Args:
+            deep: Nếu là True, trả về thêm từng đối tượng bước theo tên và toàn bộ
+                siêu tham số con dưới dạng ``tên_bước__tham_số``.
+
+        Returns:
+            Từ điển ánh xạ tên tham số sang giá trị hiện tại.
+        """
         params: dict[str, object] = {"steps": list(self.steps)}
         if not deep:
             return params
@@ -105,6 +156,22 @@ class Pipeline(BasePredictor):
         return params
 
     def set_params(self, **params: object) -> Self:
+        """Cập nhật danh sách bước, thay thế bước lẻ hoặc chỉnh siêu tham số con.
+
+        Sau khi cập nhật cấu hình, trạng thái huấn luyện của Pipeline sẽ được đặt
+        lại để yêu cầu huấn luyện mới.
+
+        Args:
+            **params: Các tham số cần cập nhật, hỗ trợ khóa ``steps``, tên bước
+                trực tiếp hoặc cú pháp lồng nhau ``tên_bước__tham_số``.
+
+        Returns:
+            Chính đối tượng Pipeline sau khi cập nhật cấu hình.
+
+        Raises:
+            TypeError: Nếu cấu trúc steps hoặc đối tượng bước thay thế sai giao thức.
+            ValueError: Nếu tên bước hoặc tên tham số không tồn tại trong Pipeline.
+        """
         if not params:
             return self
 

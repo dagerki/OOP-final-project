@@ -8,6 +8,8 @@ FloatArray: TypeAlias = NDArray[np.float64]
 LabelArray: TypeAlias = NDArray[Any]
 
 class DataValidator:
+    """Validate feature matrices and target arrays for estimators and metrics."""
+    
     def check_array(self, X: ArrayLike, *, ensure_2d: bool = True, allow_nan: bool = False) -> FloatArray:
         """Convert an array-like input to a validated float array.
 
@@ -23,7 +25,6 @@ class DataValidator:
             ValueError: If the input is complex, empty, has an invalid shape,
                 contains infinity, or contains NaN when NaN is not allowed.
         """
-
         if X is None:
             raise ValueError("X must not be None")
         X_array = np.asarray(X)
@@ -80,7 +81,6 @@ class DataValidator:
             ValueError: If targets have an invalid structure or shape, contain
                 missing or non-finite values, or mix numeric and string labels.
         """
-
         try:
             y_original = np.asarray(y, dtype=object)
             y_array: LabelArray = np.asarray(y)
@@ -188,7 +188,6 @@ class DataValidator:
             UnboundLocalError: If y is provided, because the current
                 implementation does not initialize y_checked on that path.
         """
-
         X_checked = self.check_array(X, ensure_2d=ensure_2d, allow_nan=allow_nan)
         
         if y is None:

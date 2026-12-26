@@ -5,6 +5,8 @@ from numpy.typing import NDArray
 from mini_ml.utils.data_validation import DataValidator
 
 class LinearRegression(BasePredictor):
+    """Mô hình hồi quy tuyến tính tìm nghiệm bằng phương pháp bình phương tối thiểu."""
+
     def __init__(self) -> None:
         super().__init__()
         self._coef: NDArray[np.float64] | None = None
@@ -12,6 +14,15 @@ class LinearRegression(BasePredictor):
         self._validator = DataValidator()
 
     def fit(self, X: NDArray[np.float64], y: NDArray[np.float64] | None = None) -> Self:
+        """Học các tham số từ dữ liệu huấn luyện.
+        
+        Args:
+            X: Mảng dữ liệu đặc trưng đầu vào, kích thước (n_samples, n_features).
+            y: Mảng giá trị mục tiêu số thực cần dự đoán (bắt buộc).
+        
+        Returns:
+            Chính mô hình dự đoán sau khi huấn luyện.
+        """
         result = self._validator.validate_data(X, y, y_numeric=True, allow_none_y=False)
 
         if not isinstance(result, tuple):
@@ -32,6 +43,17 @@ class LinearRegression(BasePredictor):
         return self
 
     def predict(self, X: NDArray[np.float64]) -> NDArray[np.float64]:
+        """Dự đoán kết quả đầu ra cho dữ liệu mới dựa trên mô hình đã học.
+        
+        Args:
+            X: Mảng dữ liệu đặc trưng cần dự đoán, kích thước (n_samples, n_features).
+        
+        Returns:
+            Mảng chứa giá trị dự đoán tương ứng với từng mẫu.
+
+        Raises:
+            ValueError: Nếu chưa gọi fit trước đó hoặc dữ liệu đầu vào không hợp lệ.
+        """
         if self._coef is None or self._intercept is None:
             raise ValueError("Cần gọi fit() trước predict().")
 

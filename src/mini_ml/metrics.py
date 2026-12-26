@@ -16,7 +16,6 @@ def MSE(y_pred:  NDArray[np.float64], y_true:  NDArray[np.float64]) -> float:
         ValueError: If an input is empty, has an invalid shape, or contains
             NaN or infinity.
     """
-
     validator = DataValidator()
     y_pred = validator.check_array(y_pred, ensure_2d=False)
     y_true = validator.check_array(y_true, ensure_2d=False)
@@ -48,7 +47,6 @@ def accuracy_score(
         ValueError: If the inputs are invalid, their shapes differ, or
             multi_label is True and an input is not two-dimensional.
     """
-
     validator = DataValidator()
 
     y_true = validator.check_y(y_true, multi_output=multi_label)
