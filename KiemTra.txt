@@ -1,0 +1,22 @@
+=== ruff check . === 
+All checks passed!
+ 
+=== mypy --strict src === 
+Success: no issues found in 13 source files
+ 
+=== pytest === 
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\\Users\\HP\\OneDrive\\Desktop\\\u0110\u1ed3 \xe1n\\OOP-final-project
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 40 items
+
+tests\test_MSE.py .....                                                  [ 12%]
+tests\test_accuracy_score.py .....                                       [ 25%]
+tests\test_kmeans.py ..........                                          [ 50%]
+tests\test_linear_regression.py .                                        [ 52%]
+tests\test_pipeline.py ..                                                [ 57%]
+tests\test_standard_scaler.py .................                          [100%]
+
+============================= 40 passed in 0.28s ==============================

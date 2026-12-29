@@ -8,7 +8,23 @@ FloatArray: TypeAlias = NDArray[np.float64]
 LabelArray: TypeAlias = NDArray[Any]
 
 class DataValidator:
+    """Validate feature matrices and target arrays for estimators and metrics."""
+    
     def check_array(self, X: ArrayLike, *, ensure_2d: bool = True, allow_nan: bool = False) -> FloatArray:
+        """Convert an array-like input to a validated float array.
+
+        Args:
+            X: Input values to validate.
+            ensure_2d: Require a two-dimensional array if True.
+            allow_nan: Permit NaN values if True.
+
+        Returns:
+            A one- or two-dimensional array of float64 values.
+
+        Raises:
+            ValueError: If the input is complex, empty, has an invalid shape,
+                contains infinity, or contains NaN when NaN is not allowed.
+        """
         if X is None:
             raise ValueError("X must not be None")
         X_array = np.asarray(X)
@@ -49,12 +65,27 @@ class DataValidator:
 
         return X_numeric
 
-    def check_y(self, y: ArrayLike, *, y_numeric: bool = False, multi_output: bool = False) -> LabelArray:
-        if y is None:
-            raise ValueError("y must not be None.")
-        
-        y_original = np.asarray(y, dtype=object)
-        y_array: LabelArray = np.asarray(y)
+    def check_y(self, y: ArrayLike, *, y_numeric: bool =False, multi_output: bool =False) -> LabelArray:
+        """Validate target values and optionally convert them to floats.
+
+        Args:
+            y: Target values to validate.
+            y_numeric: Convert target values to float64 if True.
+            multi_output: Allow two-dimensional targets if True. Otherwise,
+                flatten a single-column target with a warning.
+
+        Returns:
+            The validated target array.
+
+        Raises:
+            ValueError: If targets have an invalid structure or shape, contain
+                missing or non-finite values, or mix numeric and string labels.
+        """
+        try:
+            y_original = np.asarray(y, dtype=object)
+            y_array: LabelArray = np.asarray(y)
+        except(TypeError, ValueError) as err:
+            raise ValueError ("y must be a regular array-like structure") from err
 
         # Kiểm tra số phức
         if np.iscomplexobj(y_array):
@@ -69,18 +100,17 @@ class DataValidator:
             raise ValueError("Invalid shape of y")
             
         # Xử lý single-output
-        if not multi_output:
-            if y_array.ndim == 2:
-                if y_array.shape[1] == 1:
-                    warnings.warn(
-                        "A column-vector y was passed "
-                        "when a 1D array was expected.",
-                        stacklevel=2,
-                    )
+        if not multi_output and y_array.ndim == 2:
+            if y_array.shape[1] == 1:
+                warnings.warn(
+                    "A column-vector y was passed "
+                    "when a 1D array was expected.",
+                    stacklevel=2
+                )
 
-                    y_array = y_array.ravel()
-                else:
-                    raise ValueError("y must be a 1D array")
+                y_array = y_array.ravel()
+            else:
+                raise ValueError("y must be a 1D array")
 
         if not y_numeric:
             has_string = any(
@@ -108,9 +138,14 @@ class DataValidator:
             if isinstance(value, (complex, np.complexfloating)):
                 raise ValueError("Complex data is not supported")
 
+
         # Chuyển sang dữ liệu số nếu dùng cho Regression
         if y_numeric:
-            y_array = np.asarray(y_array, dtype=np.float64)
+            try:
+                y_array = np.asarray(y_array, dtype=np.float64)
+            except (TypeError, ValueError) as err:
+                raise ValueError("y must contain numeric values") from err
+
 
         # Kiểm tra dữ liệu số
         if np.issubdtype(y_array.dtype, np.number):
@@ -130,12 +165,37 @@ class DataValidator:
         multi_output: bool = False,
         allow_none_y: bool = False,
     ) -> FloatArray | tuple[FloatArray, LabelArray]:
+        """Validate feature values and handle an optional target array.
+
+        Args:
+            X: Feature values to validate.
+            y: Target values, or None if targets are omitted.
+            ensure_2d: Require two-dimensional feature values if True.
+            allow_nan: Permit NaN in feature values if True.
+            y_numeric: Request numeric target values.
+            multi_output: Request support for multi-output targets.
+            allow_none_y: Return only the validated features when y is None.
+
+        Returns:
+            The validated feature array when y is None and allow_none_y is
+            True. The declared return type also includes a feature and target
+            pair, but the current implementation cannot reach that return
+            path when y is provided.
+
+        Raises:
+            ValueError: If feature validation fails or y is None when
+                allow_none_y is False.
+            UnboundLocalError: If y is provided, because the current
+                implementation does not initialize y_checked on that path.
+        """
         X_checked = self.check_array(X, ensure_2d=ensure_2d, allow_nan=allow_nan)
         
         if y is None:
             if allow_none_y:
-                return X_checked
-            raise ValueError("y can not be None in this sample")
+                if y is None:
+                    return X_checked
+            else:
+                raise ValueError("y can not be None in this sample")
 
         y_checked = self.check_y(y, y_numeric=y_numeric, multi_output=multi_output)
 
