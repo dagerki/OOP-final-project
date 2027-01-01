@@ -1,11 +1,12 @@
 import numpy as np
 from numpy.typing import NDArray, ArrayLike
 from typing import Self
+from mini_ml.exceptions import NotFittedError
 from mini_ml.base import BaseTransformer
 from mini_ml.utils.data_validation import DataValidator
+from mini_ml.utils.persistence import JsonPersistenceMixin
 
-
-class StandardScaler(BaseTransformer):
+class StandardScaler(BaseTransformer, JsonPersistenceMixin):
     """Chuẩn hóa từng cột dựa trên trung bình và độ lệch chuẩn của tập huấn luyện.
 
     Khi chuẩn hóa dữ liệu mới, dùng lại các giá trị đã tính ở lần fit gần nhất.
@@ -56,7 +57,7 @@ class StandardScaler(BaseTransformer):
                 khác với lúc fit.
         """
         if (self._mean is None) or (self._scale is None):
-            raise ValueError("Cần gọi fit trước khi gọi transform.")
+            raise NotFittedError("Cần gọi fit trước khi gọi transform.")
         X_checked = self._validator.check_array(X)
         if X_checked.shape[1] != self._n_features:
             raise ValueError("Số lượng đặc trưng không khớp với dữ liệu đã huấn luyện.")

@@ -2,9 +2,11 @@ from mini_ml.base import BasePredictor
 from typing import Self
 import numpy as np
 from numpy.typing import NDArray
+from mini_ml.exceptions import NotFittedError
 from mini_ml.utils.data_validation import DataValidator
+from mini_ml.utils.persistence import JsonPersistenceMixin
 
-class LinearRegression(BasePredictor):
+class LinearRegression(BasePredictor, JsonPersistenceMixin):
     """Mô hình hồi quy tuyến tính tìm nghiệm bằng phương pháp bình phương tối thiểu."""
 
     def __init__(self) -> None:
@@ -55,7 +57,7 @@ class LinearRegression(BasePredictor):
             ValueError: Nếu chưa gọi fit trước đó hoặc dữ liệu đầu vào không hợp lệ.
         """
         if self._coef is None or self._intercept is None:
-            raise ValueError("Cần gọi fit() trước predict().")
+            raise NotFittedError('Chưa gọi fit trước khi dự đoán')
 
         X_checked = self._validator.check_array(X)
 
