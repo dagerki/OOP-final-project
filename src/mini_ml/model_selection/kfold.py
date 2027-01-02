@@ -40,7 +40,7 @@ class KFold:
             y: Nhãn của các mẫu nếu có, chỉ dùng để kiểm tra số lượng mẫu.
 
         Returns:
-            Iterator gồm các cặp chỉ số train và validation theo từng vòng.
+            Generator trả về từng cặp chỉ số train và validation.
         """
         X_checked = self._validator.check_array(X, ensure_2d=False)
         n_samples = X_checked.shape[0]
@@ -59,21 +59,25 @@ class KFold:
             rng = np.random.default_rng(self.random_state)
             rng.shuffle(indices)
 
-        base_size, remainder = divmod(n_samples, self.n_splits)
+        return self._iter_folds(indices, self.n_splits)
 
-        folds: list[tuple[NDArray[np.intp], NDArray[np.intp]]] = []
+    @staticmethod
+    def _iter_folds(
+        indices: NDArray[np.intp], n_splits: int
+    ) -> Iterator[tuple[NDArray[np.intp], NDArray[np.intp]]]:
+        """Mỗi lần lấy một fold, chỉ tạo hai mảng chỉ số của vòng đó."""
+        base_size, remainder = divmod(len(indices), n_splits)
         start = 0
 
-        for i in range(self.n_splits):
+        for i in range(n_splits):
             stop = start + base_size
 
             if i < remainder:
                 stop += 1
 
-            val_idx = indices[start:stop]
+            # Nếu người dùng sửa val_idx thì các fold sau vẫn giữ đúng chỉ số.
+            val_idx = indices[start:stop].copy()
             train_idx = np.concatenate((indices[:start], indices[stop:]))
 
-            folds.append((train_idx, val_idx))
+            yield train_idx, val_idx
             start = stop
-
-        return iter(folds)

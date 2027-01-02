@@ -1,7 +1,28 @@
+from inspect import isgenerator
+
 import numpy as np
 import pytest
 
 from mini_ml.model_selection.kfold import KFold
+
+
+def test_split_returns_generator() -> None:
+    folds = KFold(2).split([1, 2, 3, 4])
+    assert isgenerator(folds)
+    _, first_val = next(folds)
+    _, second_val = next(folds)
+    np.testing.assert_array_equal(first_val, [0, 1])
+    np.testing.assert_array_equal(second_val, [2, 3])
+    with pytest.raises(StopIteration):
+        next(folds)
+
+
+def test_changing_one_fold_does_not_affect_the_next() -> None:
+    folds = KFold(2).split([1, 2, 3, 4])
+    _, first_val = next(folds)
+    first_val[0] = 99
+    second_train, _ = next(folds)
+    np.testing.assert_array_equal(second_train, [0, 1])
 
 
 def test_split_remainder() -> None:
